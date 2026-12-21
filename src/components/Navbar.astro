@@ -1,0 +1,176 @@
+---
+// Yalın sabit üst gezinme çubuğu — sayfa başında şeffaf, kaydırınca koyu cam
+import { NAV_ITEMS, SITE } from '../data/site';
+
+const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const menuItems = NAV_ITEMS.filter((item) => item.href !== '/');
+---
+
+<header
+  id="site-header"
+  transition:name="site-header"
+  transition:animate="none"
+  class="fixed inset-x-0 top-0 z-50 transition-all duration-300 ease-out"
+>
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-8 px-6 py-5 sm:px-10 lg:px-14">
+    <div class="flex items-center gap-12">
+      <a
+        href="/"
+        class="inline-flex items-center gap-2.5 text-white transition hover:opacity-90"
+        aria-label={`${SITE.name} Ana Sayfa`}
+      >
+        <svg class="h-6 w-6 shrink-0" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <circle cx="29" cy="11" r="3.4" fill="#D98A1C" />
+          <path d="M20 7L32 31L20 25L8 31L20 7Z" fill="#FFFFFF" />
+        </svg>
+        <span class="font-display text-lg font-semibold tracking-[0.16em] text-white uppercase sm:text-xl">
+          {SITE.name}
+        </span>
+      </a>
+
+      <nav aria-label="Ana menü" class="hidden items-center gap-7 lg:flex">
+        {menuItems.map((item) => {
+          const isActive = currentPath === item.href;
+          return (
+            <a
+              href={item.href}
+              aria-current={isActive ? 'page' : undefined}
+              class={`sx-nav-link text-[13px] font-medium tracking-[0.12em] uppercase transition ${
+                isActive ? 'text-white' : 'text-white/80 hover:text-white'
+              }`}
+            >
+              {item.label}
+            </a>
+          );
+        })}
+      </nav>
+    </div>
+
+    <div class="hidden lg:block">
+      <a
+        href="/oyna"
+        class="text-[13px] font-semibold tracking-[0.12em] text-brand-amber uppercase transition hover:text-white"
+      >
+        Oyunu Başlat
+      </a>
+    </div>
+
+    <button
+      id="mobile-menu-toggle"
+      type="button"
+      class="relative z-50 inline-flex h-10 w-10 items-center justify-center text-white lg:hidden"
+      aria-controls="mobile-menu"
+      aria-expanded="false"
+      aria-label="Menüyü aç veya kapat"
+    >
+      <svg id="icon-open" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16" />
+      </svg>
+      <svg id="icon-close" class="hidden h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+</header>
+
+<!-- Mobil Menü -->
+<div
+  id="mobile-menu"
+  aria-label="Mobil menü"
+  class="fixed inset-0 z-40 hidden flex-col justify-between bg-black px-6 pt-28 pb-10 lg:hidden"
+>
+  <nav class="flex flex-col border-t border-white/15">
+    {NAV_ITEMS.map((item) => {
+      const isActive = currentPath === item.href;
+      return (
+        <a
+          href={item.href}
+          aria-current={isActive ? 'page' : undefined}
+          class={`border-b border-white/15 py-5 font-display text-2xl font-semibold tracking-[0.08em] uppercase transition ${
+            isActive ? 'text-white' : 'text-white/70 hover:text-white'
+          }`}
+        >
+          {item.label}
+        </a>
+      );
+    })}
+  </nav>
+
+  <a href="/oyna" class="sx-btn sx-btn-amber w-full">
+    Arenaya Gir
+  </a>
+</div>
+
+<script>
+  let navController: AbortController | null = null;
+
+  const initNavbar = () => {
+    navController?.abort();
+    navController = new AbortController();
+    const { signal } = navController;
+
+    const header = document.getElementById('site-header');
+    const toggleBtn = document.getElementById('mobile-menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('icon-open');
+    const iconClose = document.getElementById('icon-close');
+
+    let menuOpen = false;
+    let lastScrollY = window.scrollY;
+    document.body.style.overflow = '';
+
+    const setMenuState = (open: boolean) => {
+      menuOpen = open;
+      toggleBtn?.setAttribute('aria-expanded', String(open));
+      mobileMenu?.classList.toggle('hidden', !open);
+      mobileMenu?.classList.toggle('flex', open);
+      iconOpen?.classList.toggle('hidden', open);
+      iconClose?.classList.toggle('hidden', !open);
+      document.body.style.overflow = open ? 'hidden' : '';
+      if (open && header) {
+        header.classList.remove('-translate-y-full');
+      }
+    };
+
+    toggleBtn?.addEventListener('click', () => setMenuState(!menuOpen), { signal });
+
+    mobileMenu?.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setMenuState(false), { signal });
+    });
+
+    window.addEventListener(
+      'keydown',
+      (event) => {
+        if (event.key === 'Escape' && menuOpen) {
+          setMenuState(false);
+        }
+      },
+      { signal },
+    );
+
+    const updateHeaderOnScroll = () => {
+      if (!header || menuOpen) return;
+      const currentY = window.scrollY;
+      const isScrolled = currentY > 50;
+
+      header.classList.toggle('bg-black/85', isScrolled);
+      header.classList.toggle('backdrop-blur-md', isScrolled);
+
+      if (currentY > 140 && currentY > lastScrollY + 6) {
+        header.classList.add('-translate-y-full');
+      } else if (currentY < lastScrollY - 4 || currentY <= 140) {
+        header.classList.remove('-translate-y-full');
+      }
+
+      lastScrollY = currentY;
+    };
+
+    window.addEventListener('scroll', updateHeaderOnScroll, { passive: true, signal });
+    updateHeaderOnScroll();
+  };
+
+  document.addEventListener('astro:page-load', initNavbar);
+  document.addEventListener('astro:before-swap', () => {
+    navController?.abort();
+  });
+</script>

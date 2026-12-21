@@ -1,0 +1,107 @@
+---
+// Tam ekran görsel taşıyan yalın bölüm bileşeni (Zirve Kartallar ile aynı mimari).
+
+interface Props {
+  id?: string;
+  kicker?: string;
+  title: string;
+  description?: string;
+  imageSrc: string;
+  imageAlt: string;
+  imagePosition?: string;
+  ctaLabel?: string;
+  ctaHref?: string;
+  secondaryCtaLabel?: string;
+  secondaryCtaHref?: string;
+  align?: 'bottom-left' | 'bottom-right';
+  eager?: boolean;
+  as?: 'h1' | 'h2';
+}
+
+const {
+  id,
+  kicker,
+  title,
+  description,
+  imageSrc,
+  imageAlt,
+  imagePosition = 'object-center',
+  ctaLabel,
+  ctaHref,
+  secondaryCtaLabel,
+  secondaryCtaHref,
+  align = 'bottom-left',
+  eager = false,
+  as = 'h2',
+} = Astro.props;
+
+const HeadingTag = as;
+const isRight = align === 'bottom-right';
+---
+
+<section
+  id={id}
+  class="relative flex min-h-[100svh] w-full flex-col justify-end overflow-hidden bg-black"
+>
+  <div
+    class={`pointer-events-none absolute inset-0 select-none ${eager ? 'page-bg-reveal' : ''}`}
+    aria-hidden="true"
+  >
+    <img
+      src={imageSrc}
+      alt={imageAlt}
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+      class={`h-full w-full object-cover ${imagePosition}`}
+    />
+
+    <div
+      class={`absolute inset-0 ${
+        isRight
+          ? 'bg-gradient-to-tl from-black/82 via-black/32 to-black/15'
+          : 'bg-gradient-to-tr from-black/85 via-black/35 to-black/15'
+      }`}
+    />
+    {eager && (
+      <div class="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/65 to-transparent" />
+    )}
+  </div>
+
+  <div class="relative z-10 mx-auto w-full max-w-7xl px-6 pt-32 pb-16 sm:px-10 sm:pb-24 lg:px-14">
+    <div class={`max-w-xl ${isRight ? 'ml-auto text-right' : 'text-left'}`}>
+      {kicker && (
+        <p class="mb-2.5 text-xs font-medium tracking-[0.18em] text-brand-amber uppercase">
+          {kicker}
+        </p>
+      )}
+
+      <HeadingTag class="font-display text-4xl leading-[1.02] font-semibold tracking-[0.01em] text-white uppercase sm:text-5xl lg:text-[64px]">
+        {title}
+      </HeadingTag>
+
+      {description && (
+        <p class={`mt-4 max-w-lg text-[15px] leading-relaxed text-white/85 sm:text-base ${isRight ? 'ml-auto' : ''}`}>
+          {description}
+        </p>
+      )}
+
+      {(ctaLabel || secondaryCtaLabel) && (
+        <div class={`mt-8 flex flex-wrap items-center gap-4 ${isRight ? 'justify-end' : ''}`}>
+          {ctaLabel && ctaHref && (
+            <a href={ctaHref} class="sx-btn">
+              {ctaLabel}
+            </a>
+          )}
+          {secondaryCtaLabel && secondaryCtaHref && (
+            <a
+              href={secondaryCtaHref}
+              class="px-2 py-3 text-xs font-semibold tracking-[0.14em] text-white/85 uppercase underline decoration-white/35 underline-offset-8 transition hover:text-white hover:decoration-white"
+            >
+              {secondaryCtaLabel}
+            </a>
+          )}
+        </div>
+      )}
+    </div>
+  </div>
+</section>

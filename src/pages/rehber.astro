@@ -1,0 +1,274 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import { CONTROLS, ENEMIES, SITE } from '../data/site';
+---
+
+<MainLayout
+  title={`Rehber & Skorlar | ${SITE.name}`}
+  description="YÖRÜNGE-09 kontrolleri, düşman sınıfları ve tarayıcınızda kayıtlı en yüksek skorlar."
+>
+  <!-- Sayfa Başlığı (Tam Genişlik) -->
+  <section class="relative flex min-h-[46svh] w-full flex-col justify-end overflow-hidden bg-black pt-32 pb-14">
+    <div class="page-bg-reveal pointer-events-none absolute inset-0 select-none" aria-hidden="true">
+      <img
+        src="/images/arena-sector.jpg"
+        alt="Yörünge savunma sektörü"
+        loading="eager"
+        decoding="async"
+        class="h-full w-full object-cover object-center"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-black via-black/55 to-black/50" />
+    </div>
+
+    <div class="relative z-10 mx-auto w-full max-w-7xl px-6 sm:px-10 lg:px-14">
+      <p class="text-xs font-medium tracking-[0.14em] text-white/65 uppercase">
+        <a href="/" class="transition hover:text-white">Ana Sayfa</a>
+        <span class="mx-2 text-white/35">/</span>
+        <span class="text-white">Rehber & Skorlar</span>
+      </p>
+
+      <h1 class="mt-3 max-w-3xl font-display text-4xl leading-[1.04] font-semibold tracking-[0.01em] text-white uppercase sm:text-5xl lg:text-[56px]">
+        Pilot Rehberi ve Liderlik Tablosu
+      </h1>
+
+      <p class="mt-4 max-w-2xl text-[15px] leading-relaxed text-white/80 sm:text-base">
+        Kontrolleri öğren, düşman sınıflarını tanı ve bu cihazda elde ettiğin en yüksek YÖRÜNGE-09 skorlarını takip et.
+      </p>
+    </div>
+  </section>
+
+  <!-- Kişisel Skor Tablosu (localStorage) -->
+  <section class="border-t border-white/12 bg-black py-20">
+    <div class="mx-auto max-w-7xl px-6 sm:px-10 lg:px-14">
+      <div class="flex flex-col items-start justify-between gap-6 border-b border-white/15 pb-8 sm:flex-row sm:items-end">
+        <div>
+          <p class="text-xs font-medium tracking-[0.16em] text-brand-amber uppercase">
+            Yerel Kayıtlar
+          </p>
+          <h2 class="mt-2 font-display text-3xl font-semibold text-white uppercase sm:text-4xl">
+            En Yüksek Skorların
+          </h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4">
+          <button
+            id="btn-clear-records"
+            type="button"
+            class="border border-white/20 px-4 py-2.5 text-xs font-semibold tracking-[0.14em] text-white/65 uppercase transition hover:border-white hover:text-white"
+          >
+            Skorları Sıfırla
+          </button>
+          <a href="/oyna" class="sx-btn sx-btn-amber">
+            Arenaya Dön
+          </a>
+        </div>
+      </div>
+
+      <!-- Özet Rakamlar -->
+      <div class="mt-8 grid grid-cols-2 gap-6 lg:grid-cols-4">
+        <div class="border border-white/12 bg-surface p-5">
+          <p class="text-[11px] tracking-[0.14em] text-white/50 uppercase">En İyi Skor</p>
+          <p id="rec-best-score" class="mt-2 font-display text-3xl font-semibold text-white tabular-nums">0</p>
+        </div>
+        <div class="border border-white/12 bg-surface p-5">
+          <p class="text-[11px] tracking-[0.14em] text-white/50 uppercase">En Yüksek Dalga</p>
+          <p id="rec-best-wave" class="mt-2 font-display text-3xl font-semibold text-white tabular-nums">0</p>
+        </div>
+        <div class="border border-white/12 bg-surface p-5">
+          <p class="text-[11px] tracking-[0.14em] text-white/50 uppercase">Toplam İmha</p>
+          <p id="rec-total-kills" class="mt-2 font-display text-3xl font-semibold text-brand-amber tabular-nums">0</p>
+        </div>
+        <div class="border border-white/12 bg-surface p-5">
+          <p class="text-[11px] tracking-[0.14em] text-white/50 uppercase">Oynanan Tur</p>
+          <p id="rec-total-runs" class="mt-2 font-display text-3xl font-semibold text-white tabular-nums">0</p>
+        </div>
+      </div>
+
+      <!-- Geçmiş Tablosu -->
+      <div class="mt-8 overflow-x-auto border border-white/12 bg-surface">
+        <table class="w-full text-left text-sm">
+          <thead>
+            <tr class="border-b border-white/12 text-[11px] font-semibold tracking-[0.14em] text-white/55 uppercase">
+              <th class="px-5 py-4">#</th>
+              <th class="px-5 py-4">Skor</th>
+              <th class="px-5 py-4">Dalga</th>
+              <th class="px-5 py-4">İmha</th>
+              <th class="px-5 py-4">Maks. Kombo</th>
+              <th class="px-5 py-4 text-right">Tarih</th>
+            </tr>
+          </thead>
+          <tbody id="rec-table-body" class="divide-y divide-white/10 text-white/85">
+            <tr>
+              <td colspan="6" class="px-5 py-8 text-center text-ink-muted">
+                Henüz kayıtlı tur bulunmuyor. İlk skorunu oluşturmak için arenaya gir.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kontroller ve Taktikler -->
+  <section class="border-t border-white/12 bg-black py-20">
+    <div class="mx-auto grid max-w-7xl gap-14 px-6 sm:px-10 lg:grid-cols-12 lg:px-14">
+      <div class="lg:col-span-6">
+        <p class="text-xs font-medium tracking-[0.16em] text-brand-amber uppercase">
+          Uçuş Kontrolleri
+        </p>
+        <h2 class="mt-2 font-display text-3xl font-semibold text-white uppercase sm:text-4xl">
+          Kokpit Komutları
+        </h2>
+
+        <div class="mt-8 divide-y divide-white/12 border-y border-white/12">
+          {CONTROLS.map((ctrl) => (
+            <div class="py-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-display text-lg font-semibold tracking-wide text-white uppercase">
+                  {ctrl.action}
+                </span>
+                <kbd class="border border-white/25 bg-surface-elevated px-2.5 py-1 text-xs font-semibold tracking-[0.1em] text-brand-amber uppercase">
+                  {ctrl.keys}
+                </kbd>
+              </div>
+              <p class="mt-1.5 text-sm text-ink-muted">{ctrl.detail}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="lg:col-span-6">
+        <p class="text-xs font-medium tracking-[0.16em] text-brand-amber uppercase">
+          Hedef Analizi
+        </p>
+        <h2 class="mt-2 font-display text-3xl font-semibold text-white uppercase sm:text-4xl">
+          Düşman Sınıfları
+        </h2>
+
+        <div class="mt-8 space-y-4">
+          {ENEMIES.map((enemy) => (
+            <div class="border border-white/12 bg-surface p-5">
+              <div class="flex items-center justify-between gap-4">
+                <h3 class="font-display text-xl font-semibold text-white uppercase">
+                  <span class="mr-2 text-brand-amber">{enemy.code}</span>
+                  {enemy.name}
+                </h3>
+                <span class="text-xs font-semibold tracking-[0.12em] text-white/60 uppercase">
+                  {enemy.hp} · {enemy.points}
+                </span>
+              </div>
+              <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+                {enemy.description}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</MainLayout>
+
+<script>
+  const STORAGE_KEY = 'yorunge09_records_v1';
+
+  interface RunRecord {
+    score: number;
+    wave: number;
+    kills: number;
+    maxCombo: number;
+    date: string;
+  }
+
+  interface StoredData {
+    bestScore: number;
+    bestWave: number;
+    totalKills: number;
+    totalRuns: number;
+    history: RunRecord[];
+  }
+
+  let clearController: AbortController | null = null;
+
+  const renderRecords = () => {
+    clearController?.abort();
+    clearController = new AbortController();
+
+    const bestScoreEl = document.getElementById('rec-best-score');
+    const bestWaveEl = document.getElementById('rec-best-wave');
+    const totalKillsEl = document.getElementById('rec-total-kills');
+    const totalRunsEl = document.getElementById('rec-total-runs');
+    const tbody = document.getElementById('rec-table-body');
+    const clearBtn = document.getElementById('btn-clear-records');
+
+    if (!bestScoreEl || !bestWaveEl || !totalKillsEl || !totalRunsEl || !tbody) return;
+
+    let data: StoredData = { bestScore: 0, bestWave: 0, totalKills: 0, totalRuns: 0, history: [] };
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw) as Partial<StoredData>;
+        data = {
+          bestScore: parsed.bestScore ?? 0,
+          bestWave: parsed.bestWave ?? 0,
+          totalKills: parsed.totalKills ?? 0,
+          totalRuns: parsed.totalRuns ?? 0,
+          history: Array.isArray(parsed.history) ? parsed.history : [],
+        };
+      }
+    } catch {
+      // ignore
+    }
+
+    bestScoreEl.textContent = data.bestScore.toLocaleString('tr-TR');
+    bestWaveEl.textContent = String(data.bestWave);
+    totalKillsEl.textContent = data.totalKills.toLocaleString('tr-TR');
+    totalRunsEl.textContent = String(data.totalRuns);
+
+    if (data.history.length === 0) {
+      tbody.innerHTML = `
+        <tr>
+          <td colspan="6" class="px-5 py-8 text-center text-ink-muted">
+            Henüz kayıtlı tur bulunmuyor. İlk skorunu oluşturmak için arenaya gir.
+          </td>
+        </tr>
+      `;
+    } else {
+      tbody.innerHTML = data.history
+        .map(
+          (row, idx) => `
+            <tr class="transition hover:bg-white/[0.03]">
+              <td class="px-5 py-3.5 font-display text-base font-semibold ${idx === 0 ? 'text-brand-amber' : 'text-white/50'}">
+                ${String(idx + 1).padStart(2, '0')}
+              </td>
+              <td class="px-5 py-3.5 font-display text-lg font-semibold text-white tabular-nums">
+                ${row.score.toLocaleString('tr-TR')}
+              </td>
+              <td class="px-5 py-3.5 tabular-nums">${row.wave}</td>
+              <td class="px-5 py-3.5 tabular-nums">${row.kills}</td>
+              <td class="px-5 py-3.5 text-brand-amber tabular-nums">x${row.maxCombo}</td>
+              <td class="px-5 py-3.5 text-right text-xs text-white/50">${row.date}</td>
+            </tr>
+          `,
+        )
+        .join('');
+    }
+
+    clearBtn?.addEventListener(
+      'click',
+      () => {
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch {
+          // ignore
+        }
+        renderRecords();
+      },
+      { signal: clearController.signal },
+    );
+  };
+
+  document.addEventListener('astro:page-load', renderRecords);
+  document.addEventListener('astro:before-swap', () => {
+    clearController?.abort();
+  });
+</script>

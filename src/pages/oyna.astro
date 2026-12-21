@@ -1,0 +1,13 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import GameArena from '../components/GameArena.astro';
+import { SITE } from '../data/site';
+---
+
+<MainLayout
+  title={`Arena | ${SITE.name}`}
+  description="YÖRÜNGE-09 canlı tarayıcı arenası. WASD ile manevra yap, fare ile nişan al ve yörüngeyi savun."
+  hideFooter={true}
+>
+  <GameArena />
+</MainLayout>

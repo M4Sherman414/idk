@@ -1,0 +1,103 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import FullBleedSection from '../components/FullBleedSection.astro';
+import { ENEMIES, HIGHLIGHTS, SITE } from '../data/site';
+---
+
+<MainLayout
+  title={`${SITE.name} | ${SITE.tagline}`}
+  description={SITE.description}
+>
+  <!-- Giriş — Tam Ekran Yörünge Önleyici -->
+  <FullBleedSection
+    id="hero"
+    as="h1"
+    kicker="Yörünge Savunma Arenası"
+    title="Hattı Koru. Dalgayı Aş."
+    description="YÖRÜNGE-09; tarayıcıda 60 FPS çalışan, yüksek refleksli vektörel uzay savunma oyunu. Kurulum yok — doğrudan kokpite geç."
+    imageSrc="/images/hero-orbit.jpg"
+    imageAlt="Karanlık gezegen ufkunda süzülen yörünge önleyici uzay aracı"
+    ctaLabel="Arenaya Gir"
+    ctaHref="/oyna"
+    secondaryCtaLabel="Rehber & Skorlar"
+    secondaryCtaHref="/rehber"
+    eager={true}
+  />
+
+  <!-- Teknik Özet Şeridi -->
+  <section class="border-y border-white/12 bg-black py-16 sm:py-20" aria-label="Oyun özellikleri">
+    <div class="mx-auto grid max-w-7xl grid-cols-2 gap-x-8 gap-y-10 px-6 sm:px-10 lg:grid-cols-4 lg:px-14">
+      {HIGHLIGHTS.map((item) => (
+        <div>
+          <p class="font-display text-4xl font-semibold tracking-tight text-white sm:text-5xl">
+            {item.value}
+          </p>
+          <p class="mt-2 text-sm text-ink-muted">
+            {item.label}
+          </p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Sektör Tanıtımı -->
+  <FullBleedSection
+    id="sektor"
+    kicker="Sektör 09 // Tehdit Matrisi"
+    title="Dört Düşman Sınıfı, Kesintisiz Tempo"
+    description="Bölünen yörünge enkazları, kilitlenen avcı dronelar, uzun menzilli kuleler ve her 5. dalgada beliren Komuta Gemisi."
+    imageSrc="/images/arena-sector.jpg"
+    imageAlt="Derin uzayda karanlık metalik asteroid kuşağı ve amber güneş halkası"
+    align="bottom-right"
+    ctaLabel="Hemen Oyna"
+    ctaHref="/oyna"
+    secondaryCtaLabel="Tehdit Rehberi"
+    secondaryCtaHref="/rehber"
+  />
+
+  <!-- Düşman Sınıfları Özeti -->
+  <section class="bg-black py-24 sm:py-28">
+    <div class="mx-auto max-w-7xl px-6 sm:px-10 lg:px-14">
+      <div class="flex flex-col items-start justify-between gap-6 border-b border-white/15 pb-8 sm:flex-row sm:items-end">
+        <div>
+          <p class="text-xs font-medium tracking-[0.16em] text-brand-amber uppercase">
+            Hedef Dosyaları
+          </p>
+          <h2 class="mt-2 font-display text-3xl font-semibold tracking-[0.01em] text-white uppercase sm:text-5xl">
+            Sektör Tehditleri
+          </h2>
+        </div>
+
+        <a href="/oyna" class="sx-btn sx-btn-amber">
+          Oyunu Başlat
+        </a>
+      </div>
+
+      <div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        {ENEMIES.map((enemy) => (
+          <article class="flex flex-col justify-between border border-white/12 bg-surface p-6 transition hover:border-white/30">
+            <div>
+              <div class="flex items-center justify-between text-xs font-medium tracking-[0.14em] uppercase">
+                <span class="text-brand-amber">{enemy.code}</span>
+                <span class="text-white/45">{enemy.hp}</span>
+              </div>
+              <h3 class="mt-3 font-display text-2xl font-semibold tracking-[0.02em] text-white uppercase">
+                {enemy.name}
+              </h3>
+              <p class="mt-1 text-xs tracking-[0.12em] text-white/50 uppercase">
+                {enemy.role}
+              </p>
+              <p class="mt-4 text-sm leading-relaxed text-ink-muted">
+                {enemy.description}
+              </p>
+            </div>
+
+            <p class="mt-6 border-t border-white/10 pt-4 font-display text-sm font-semibold tracking-[0.12em] text-white uppercase">
+              {enemy.points}
+            </p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</MainLayout>
