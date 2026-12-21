@@ -1,8 +1,9 @@
 ---
 // Yalın sabit üst gezinme çubuğu — sayfa başında şeffaf, kaydırınca koyu cam
-import { NAV_ITEMS, SITE } from '../data/site';
+import { NAV_ITEMS, SITE, withBase } from '../data/site';
 
-const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const normalizePath = (path: string) => path.replace(/\/+$/, '') || '/';
+const currentPath = normalizePath(Astro.url.pathname);
 const menuItems = NAV_ITEMS.filter((item) => item.href !== '/');
 ---
 
@@ -15,7 +16,7 @@ const menuItems = NAV_ITEMS.filter((item) => item.href !== '/');
   <div class="mx-auto flex max-w-7xl items-center justify-between gap-8 px-6 py-5 sm:px-10 lg:px-14">
     <div class="flex items-center gap-12">
       <a
-        href="/"
+        href={withBase('/')}
         class="inline-flex items-center gap-2.5 text-white transition hover:opacity-90"
         aria-label={`${SITE.name} Ana Sayfa`}
       >
@@ -30,10 +31,11 @@ const menuItems = NAV_ITEMS.filter((item) => item.href !== '/');
 
       <nav aria-label="Ana menü" class="hidden items-center gap-7 lg:flex">
         {menuItems.map((item) => {
-          const isActive = currentPath === item.href;
+          const href = withBase(item.href);
+          const isActive = currentPath === normalizePath(href);
           return (
             <a
-              href={item.href}
+              href={href}
               aria-current={isActive ? 'page' : undefined}
               class={`sx-nav-link text-[13px] font-medium tracking-[0.12em] uppercase transition ${
                 isActive ? 'text-white' : 'text-white/80 hover:text-white'
@@ -48,7 +50,7 @@ const menuItems = NAV_ITEMS.filter((item) => item.href !== '/');
 
     <div class="hidden lg:block">
       <a
-        href="/oyna"
+        href={withBase('/oyna/')}
         class="text-[13px] font-semibold tracking-[0.12em] text-brand-amber uppercase transition hover:text-white"
       >
         Oyunu Başlat
@@ -81,10 +83,11 @@ const menuItems = NAV_ITEMS.filter((item) => item.href !== '/');
 >
   <nav class="flex flex-col border-t border-white/15">
     {NAV_ITEMS.map((item) => {
-      const isActive = currentPath === item.href;
+      const href = withBase(item.href);
+      const isActive = currentPath === normalizePath(href);
       return (
         <a
-          href={item.href}
+          href={href}
           aria-current={isActive ? 'page' : undefined}
           class={`border-b border-white/15 py-5 font-display text-2xl font-semibold tracking-[0.08em] uppercase transition ${
             isActive ? 'text-white' : 'text-white/70 hover:text-white'
@@ -96,7 +99,7 @@ const menuItems = NAV_ITEMS.filter((item) => item.href !== '/');
     })}
   </nav>
 
-  <a href="/oyna" class="sx-btn sx-btn-amber w-full">
+  <a href={withBase('/oyna/')} class="sx-btn sx-btn-amber w-full">
     Arenaya Gir
   </a>
 </div>

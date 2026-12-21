@@ -1,6 +1,6 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
-import { CONTROLS, ENEMIES, SITE } from '../data/site';
+import { CONTROLS, ENEMIES, SITE, withBase } from '../data/site';
 ---
 
 <MainLayout
@@ -11,7 +11,7 @@ import { CONTROLS, ENEMIES, SITE } from '../data/site';
   <section class="relative flex min-h-[46svh] w-full flex-col justify-end overflow-hidden bg-black pt-32 pb-14">
     <div class="page-bg-reveal pointer-events-none absolute inset-0 select-none" aria-hidden="true">
       <img
-        src="/images/arena-sector.jpg"
+        src={withBase('/images/arena-sector.jpg')}
         alt="Yörünge savunma sektörü"
         loading="eager"
         decoding="async"
@@ -22,7 +22,7 @@ import { CONTROLS, ENEMIES, SITE } from '../data/site';
 
     <div class="relative z-10 mx-auto w-full max-w-7xl px-6 sm:px-10 lg:px-14">
       <p class="text-xs font-medium tracking-[0.14em] text-white/65 uppercase">
-        <a href="/" class="transition hover:text-white">Ana Sayfa</a>
+        <a href={withBase('/')} class="transition hover:text-white">Ana Sayfa</a>
         <span class="mx-2 text-white/35">/</span>
         <span class="text-white">Rehber & Skorlar</span>
       </p>
@@ -58,7 +58,7 @@ import { CONTROLS, ENEMIES, SITE } from '../data/site';
           >
             Skorları Sıfırla
           </button>
-          <a href="/oyna" class="sx-btn sx-btn-amber">
+          <a href={withBase('/oyna/')} class="sx-btn sx-btn-amber">
             Arenaya Dön
           </a>
         </div>

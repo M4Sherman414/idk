@@ -1,5 +1,6 @@
 ---
 // Tam ekran görsel taşıyan yalın bölüm bileşeni (Zirve Kartallar ile aynı mimari).
+import { withBase } from '../data/site';
 
 interface Props {
   id?: string;
@@ -48,7 +49,7 @@ const isRight = align === 'bottom-right';
     aria-hidden="true"
   >
     <img
-      src={imageSrc}
+      src={withBase(imageSrc)}
       alt={imageAlt}
       loading={eager ? 'eager' : 'lazy'}
       decoding="async"
@@ -88,13 +89,13 @@ const isRight = align === 'bottom-right';
       {(ctaLabel || secondaryCtaLabel) && (
         <div class={`mt-8 flex flex-wrap items-center gap-4 ${isRight ? 'justify-end' : ''}`}>
           {ctaLabel && ctaHref && (
-            <a href={ctaHref} class="sx-btn">
+            <a href={withBase(ctaHref)} class="sx-btn">
               {ctaLabel}
             </a>
           )}
           {secondaryCtaLabel && secondaryCtaHref && (
             <a
-              href={secondaryCtaHref}
+              href={withBase(secondaryCtaHref)}
               class="px-2 py-3 text-xs font-semibold tracking-[0.14em] text-white/85 uppercase underline decoration-white/35 underline-offset-8 transition hover:text-white hover:decoration-white"
             >
               {secondaryCtaLabel}

@@ -1,7 +1,7 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
 import FullBleedSection from '../components/FullBleedSection.astro';
-import { ENEMIES, HIGHLIGHTS, SITE } from '../data/site';
+import { ENEMIES, HIGHLIGHTS, SITE, withBase } from '../data/site';
 ---
 
 <MainLayout
@@ -18,9 +18,9 @@ import { ENEMIES, HIGHLIGHTS, SITE } from '../data/site';
     imageSrc="/images/hero-orbit.jpg"
     imageAlt="Karanlık gezegen ufkunda süzülen yörünge önleyici uzay aracı"
     ctaLabel="Arenaya Gir"
-    ctaHref="/oyna"
+    ctaHref="/oyna/"
     secondaryCtaLabel="Rehber & Skorlar"
-    secondaryCtaHref="/rehber"
+    secondaryCtaHref="/rehber/"
     eager={true}
   />
 
@@ -50,9 +50,9 @@ import { ENEMIES, HIGHLIGHTS, SITE } from '../data/site';
     imageAlt="Derin uzayda karanlık metalik asteroid kuşağı ve amber güneş halkası"
     align="bottom-right"
     ctaLabel="Hemen Oyna"
-    ctaHref="/oyna"
+    ctaHref="/oyna/"
     secondaryCtaLabel="Tehdit Rehberi"
-    secondaryCtaHref="/rehber"
+    secondaryCtaHref="/rehber/"
   />
 
   <!-- Düşman Sınıfları Özeti -->
@@ -68,7 +68,7 @@ import { ENEMIES, HIGHLIGHTS, SITE } from '../data/site';
           </h2>
         </div>
 
-        <a href="/oyna" class="sx-btn sx-btn-amber">
+        <a href={withBase('/oyna/')} class="sx-btn sx-btn-amber">
           Oyunu Başlat
         </a>
       </div>

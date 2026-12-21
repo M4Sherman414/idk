@@ -1,5 +1,21 @@
 // Oyun sitesi sabit bilgileri, menü bağlantıları ve rehber verileri.
 
+const BASE_PATH = import.meta.env.BASE_URL.replace(/\/+$/, '');
+
+export function withBase(path: string): string {
+  if (/^(?:[a-z]+:)?\/\//i.test(path) || path.startsWith('#')) {
+    return path;
+  }
+  const normalized = path.startsWith('/') ? path : `/${path}`;
+  if (BASE_PATH && (normalized === BASE_PATH || normalized.startsWith(`${BASE_PATH}/`))) {
+    return normalized;
+  }
+  if (normalized === '/') {
+    return BASE_PATH ? `${BASE_PATH}/` : '/';
+  }
+  return `${BASE_PATH}${normalized}`;
+}
+
 export interface NavItem {
   label: string;
   href: string;
@@ -31,8 +47,8 @@ export const SITE = {
 
 export const NAV_ITEMS: NavItem[] = [
   { label: 'Ana Sayfa', href: '/' },
-  { label: 'Arena', href: '/oyna' },
-  { label: 'Rehber & Skorlar', href: '/rehber' },
+  { label: 'Arena', href: '/oyna/' },
+  { label: 'Rehber & Skorlar', href: '/rehber/' },
 ];
 
 export const HIGHLIGHTS = [

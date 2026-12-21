@@ -1,5 +1,6 @@
 ---
 // YÖRÜNGE-09 — 60 FPS Vektörel Yörünge Önleme ve Hayatta Kalma Arenası
+import { withBase } from '../data/site';
 ---
 
 <section
@@ -184,7 +185,7 @@
             Görevi Başlat
           </button>
           <a
-            href="/rehber"
+            href={withBase('/rehber/')}
             class="px-2 py-3 text-xs font-semibold tracking-[0.14em] text-white/75 uppercase underline decoration-white/30 underline-offset-8 transition hover:text-white hover:decoration-white"
           >
             Rehber & Skorlar
